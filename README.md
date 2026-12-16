@@ -1,0 +1,80 @@
+<div align="center">
+<img src="web/icon.png" width="82" alt="">
+<h1>PhoneDeck</h1>
+<p><strong>Turn your phone into a control deck for Windows.</strong><br>
+Run a presentation, switch an OBS scene or use the touchpad from your phone browser.</p>
+
+[![Windows x64](https://img.shields.io/badge/Windows_x64-Download-c9fa56?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Windows-x64.zip)
+[![Release](https://img.shields.io/github/v/release/mahyar-bk/PhoneDeck?style=for-the-badge&color=a4c1ff&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases)
+
+**English** · [فارسی](README.fa.md) · [Release notes](CHANGELOG.md) · [Report a bug](https://github.com/mahyar-bk/PhoneDeck/issues/new)
+
+<img src="docs/images/desktop.png" alt="Windows editor with shortcut profiles, pairing and system activity" width="100%">
+</div>
+
+## Pair in a minute
+
+You'll need a Windows 10 or 11 x64 PC with Chrome or Edge, a modern phone browser and a trusted private network. The portable ZIP includes the runtime. No mobile app, account or cloud service is required.
+
+1. [Download the Windows ZIP](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Windows-x64.zip), extract everything and run **PhoneDeck.exe** beside the **runtime** folder.
+2. Connect your phone to the same local network. In **Devices**, choose the PC's Wi-Fi or Ethernet address. If Windows asks, allow access on private networks only.
+3. Scan the QR on **your PC**. The screenshot above uses a loopback address for illustration.
+4. Compare the six digits on both screens. Approve on Windows only if they match and you initiated the connection.
+
+> [!IMPORTANT]
+> A paired phone can type and control the mouse. Commands use an encrypted session, but the phone page itself loads over HTTP and could be modified on a hostile network. Use a trusted LAN only. Never forward the port to the internet.
+
+## On your phone
+
+<p align="center">
+<img src="docs/images/mobile.png" width="23%" alt="Shortcut grid">
+<img src="docs/images/track.png" width="23%" alt="Touchpad">
+<img src="docs/images/media.png" width="23%" alt="Media controls">
+<img src="docs/images/stats.png" width="23%" alt="Live system stats">
+</p>
+
+| Mode | Try this |
+| --- | --- |
+| Deck | Start with Essentials, VS Code, Presentation or Media. In the Windows editor, click a tile to change its shortcut, color or icon. Drag to reorder. Each profile holds up to 24 keys. |
+| Touch | Move with one finger, tap to click, scroll with two fingers or hold and drag. Send Unicode text, including Persian. |
+| Media | Play, pause, skip, mute or change the Windows volume. |
+| Game | Turn the phone sideways and match the button mappings to your game's keyboard bindings. Games requiring XInput or a physical controller are unsupported. |
+| More | Present slides, check CPU, RAM and supported GPU counters, or control OBS. |
+
+![Landscape game controls](docs/images/game.png)
+
+### Run a presentation
+
+Bring PowerPoint to the foreground on Windows. Use the Presentation deck to start from the current slide, advance, black out the screen or end the show. VS Code and presentation shortcuts follow the focused window.
+
+### Connect OBS Studio
+
+In OBS, open **Tools → WebSocket Server Settings** and enable the v5 server with authentication. Enter the port (usually `4455`) and password in the Windows **OBS Studio** panel. Open **More → OBS Studio** on the phone to switch scenes, mute supported sources, record or stream. PhoneDeck connects to OBS on the same PC and keeps its password in memory.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| QR won't open | Check the selected adapter and private firewall rules. A guest Wi-Fi network or VPN may isolate devices. The default phone port is `47831`. |
+| Desktop window missing | Right-click the PhoneDeck tray icon and choose **Open in default browser**. |
+| Pairing expired | Scan the current QR again. Only one phone can connect at a time. |
+| Need to disconnect | Use **Disconnect phone** in the tray or press **Ctrl + Alt + Shift + F12** if registered. **Quit PhoneDeck** stops the host. |
+
+## Build on Windows
+
+Use Node.js 24 x64 (tested with 24.19.0), npm and the .NET Framework 4.x x64 C# compiler. Run in PowerShell.
+
+```powershell
+git clone https://github.com/mahyar-bk/PhoneDeck.git
+cd PhoneDeck
+npm ci
+npm run build
+npm test
+npm run pack
+```
+
+Open `dist/PhoneDeck/PhoneDeck.exe`. For development, run `npm start` and open the private URL printed in the console within 45 seconds. Keep that URL private. Profiles live in `%LOCALAPPDATA%\PhoneDeck\profiles.json`. The packer copies the running Node executable. Match `NODE-LICENSE.txt` to the runtime you distribute.
+
+**Testing** covers encrypted pairing, replay rejection, approval, key release, shortcut parsing and a mock OBS server. Browser tests used simulated phone viewports and captured input commands. Physical phones, live OBS and game compatibility still need device testing.
+
+Please include your Windows version, phone browser and steps to reproduce when [opening an issue](https://github.com/mahyar-bk/PhoneDeck/issues/new). Remove QR codes, pairing codes, passwords and local addresses from screenshots.

@@ -1,0 +1,28 @@
+{
+  "name": "phonedeck",
+  "version": "1.0.0",
+  "description": "Pair a phone as a local Windows control surface",
+  "main": "studio.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "npm run build && node studio.cjs",
+    "test": "node --test tests.cjs",
+    "pack": "npm run build && node pack.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "koffi": "^3.5.0",
+    "obs-websocket-js": "^5.0.8",
+    "qrcode": "^1.5.4",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.93.0"
+  },
+  "productName": "PhoneDeck",
+  "private": true
+}
