@@ -4,7 +4,7 @@
 <p><strong>Turn your phone into a control deck for Windows.</strong><br>
 Run a presentation, switch an OBS scene or use the touchpad from your phone browser.</p>
 
-[![Android](https://img.shields.io/badge/Android-APK%20%C2%B7%2016.5%20KiB-95efbf?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk)
+[![Android](https://img.shields.io/badge/Android-APK%20%C2%B7%2052.5%20KiB-95efbf?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk)
 [![Windows x64](https://img.shields.io/badge/Windows_x64-Download-c9fa56?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Windows-x64.zip)
 [![Release](https://img.shields.io/github/v/release/mahyar-bk/PhoneDeck?style=for-the-badge&color=a4c1ff&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases)
 
@@ -25,9 +25,11 @@ You'll need a Windows 10 or 11 x64 PC with Chrome or Edge, a modern phone browse
 > [!IMPORTANT]
 > A paired phone can type and control the mouse. Commands use an encrypted session, but the phone page itself loads over HTTP and could be modified on a hostile network. Use a trusted LAN only. Never forward the port to the internet.
 
-## Android app · 16.5 KiB
+## Android app · 52.5 KiB
 
-[Install the signed APK](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk) on Android 7.0+ with an updated Android System WebView. Start PhoneDeck on Windows, enter the address under the PC's QR code and tap **Connect**. Alternatively, share the QR link as plain text to PhoneDeck from your scanner. Compare the six digits on both screens before approving.
+[Install the signed APK](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk) on Android 7.0+ with an updated Android System WebView. Start PhoneDeck on Windows. Tap **Scan QR code**, allow camera access and aim at the PC’s pairing QR. The app opens the connection automatically. You can also enter the address manually or share the QR link as text. Compare the six digits on both screens before approving.
+
+The camera runs only during scanning. Frames are processed locally. The app hides the status and navigation bars. Swipe from an edge to temporarily reveal them.
 
 The APK loads controls directly from your PC on the local network. Back or switching apps ends the connection. Only the last address and port are saved. The connection screen supports English and Persian. The controller is in English. [Build and verification](android/README.md)
 

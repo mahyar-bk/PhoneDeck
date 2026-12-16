@@ -1,5 +1,19 @@
 # Release notes
 
+## v1.0.2 · QR scanner and immersive mode
+
+- Open **Scan QR code** in the Android app and point your camera at PhoneDeck on Windows. Pairing starts automatically. Compare the six digits on both screens and approve on your PC.
+- Frames are processed locally. Camera access is optional and manual entry is still available.
+- Immersive mode hides the status and navigation bars. Swipe from an edge to bring them back temporarily. Removed extra system bar padding.
+- Signed Android update (52.5 KiB) with the same certificate. The Windows ZIP is unchanged. Use a trusted LAN. The controller loads over HTTP.
+- QR decoding passed in all four rotations and with a Windows pairing code. Physical camera and screen layout testing is pending.
+
+### اسکن مستقیم و حالت تمام‌صفحه
+
+روی «اسکن کد QR» بزنید و دوربین را سمت کد ویندوز بگیرید. درخواست اتصال خودکار ارسال می‌شود. پس از تطبیق کد شش‌رقمی، اتصال را روی کامپیوتر تأیید کنید. پردازش تصویر روی گوشی انجام می‌شود. ورود دستی همچنان در دسترس است.
+
+فاصلهٔ اضافی نوارهای سیستم حذف شده است. برای نمایش موقت نوار اعلان یا پیمایش از لبهٔ نمایشگر به داخل بکشید. بستهٔ ویندوز تغییری نکرده است. پیش‌نمایش دوربین و چیدمان روی گوشی واقعی هنوز آزمایش نشده‌اند.
+
 ## v1.0.1 · Android companion
 
 - Signed 16.5 KiB APK for Android 7+ with an updated system WebView. The Windows ZIP is unchanged from v1.0.0.

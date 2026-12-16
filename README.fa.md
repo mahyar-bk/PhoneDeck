@@ -4,7 +4,7 @@
 <p dir="rtl"><strong>گوشی‌تان را به کنترلر ویندوز تبدیل کنید.</strong><br>
 از مرورگر گوشی اسلاید عوض کنید، صحنه‌های OBS را مدیریت کنید یا ماوس کامپیوتر را حرکت بدهید.</p>
 
-[![Android](https://img.shields.io/badge/Android-APK%20%C2%B7%2016.5%20KiB-95efbf?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk)
+[![Android](https://img.shields.io/badge/Android-APK%20%C2%B7%2052.5%20KiB-95efbf?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk)
 [![Windows x64](https://img.shields.io/badge/Windows_x64-Download-c9fa56?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Windows-x64.zip)
 
 [English](README.md) · **فارسی** · [نسخه‌ها](https://github.com/mahyar-bk/PhoneDeck/releases) · [گزارش مشکل](https://github.com/mahyar-bk/PhoneDeck/issues/new)
@@ -31,7 +31,9 @@
 
 ## برنامهٔ اندروید
 
-[دانلود APK امضاشده](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk) برای اندروید ۷ به بالا با WebView به‌روز. حجم فایل حدود ۱۶٫۵ کیبی‌بایت است. برنامهٔ ویندوز را اجرا کنید. در اپ گوشی آدرس زیر QR را وارد کنید و اتصال را بزنید. اگر اسکنر گوشی امکان اشتراک‌گذاری متن دارد، می‌توانید لینک QR را با PhoneDeck به اشتراک بگذارید. پیش از تأیید، کد شش‌رقمی دو صفحه را مقایسه کنید.
+[دانلود APK امضاشده](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk) برای اندروید ۷ به بالا با WebView به‌روز. حجم فایل حدود ۵۲٫۵ کیبی‌بایت است. برنامهٔ ویندوز را اجرا کنید. در اپ گوشی روی **اسکن کد QR** بزنید، دسترسی دوربین را بدهید و کد روی کامپیوتر را در کادر قرار دهید. درخواست اتصال خودکار ارسال می‌شود. بدون دوربین هم می‌توانید آدرس را دستی وارد کنید. اگر اسکنر گوشی امکان اشتراک‌گذاری متن دارد، می‌توانید لینک QR را با PhoneDeck به اشتراک بگذارید. پیش از تأیید، کد شش‌رقمی دو صفحه را مقایسه کنید.
+
+پردازش تصویر دوربین روی گوشی انجام می‌شود. در حالت تمام‌صفحه، نوار اعلان و پیمایش پنهان هستند. برای نمایش موقت آن‌ها از لبهٔ نمایشگر به داخل بکشید.
 
 صفحهٔ اتصال فارسی و انگلیسی است. صفحهٔ کنترل به زبان انگلیسی و از طریق شبکهٔ محلی از کامپیوتر بارگذاری می‌شود. کلید بازگشت یا رفتن به پس‌زمینه اتصال را قطع می‌کند. فقط آدرس و پورت آخرین کامپیوتر ذخیره می‌شوند. [راهنمای ساخت و بررسی امضا](android/README.md)
 

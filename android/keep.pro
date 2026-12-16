@@ -1,0 +1,3 @@
+-keep public class io.github.mahyarbk.phonedeck.MainActivity { public <init>(); }
+-keepattributes *Annotation*
+-dontwarn java.lang.invoke.StringConcatFactory
