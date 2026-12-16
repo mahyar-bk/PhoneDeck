@@ -1,5 +1,15 @@
 # Release notes
 
+## v1.0.1 · Android companion
+
+- Signed 16.5 KiB APK for Android 7+ with an updated system WebView. The Windows ZIP is unchanged from v1.0.0.
+- Enter the private address displayed on Windows or share the QR link as text. Check the pairing code before approving. Use a trusted LAN only as the controller page uses HTTP.
+- The APK requests only INTERNET. The native connection screen supports English and Persian. Android device testing is pending.
+
+### نسخهٔ اندروید
+
+فایل APK را روی اندروید ۷ یا بالاتر با WebView به‌روز نصب کنید. آدرس زیر QR ویندوز را وارد کنید یا لینک QR را با اپ به اشتراک بگذارید. کد دو صفحه را پیش از تأیید مقایسه کنید. فقط از شبکهٔ مورد اعتماد استفاده کنید. نسخهٔ ویندوز تغییری نکرده است. نصب روی گوشی فیزیکی هنوز آزمایش نشده است.
+
 ## v1.0.0 · First release
 
 Download **PhoneDeck-Windows-x64.zip**, extract the entire folder and run **PhoneDeck.exe**. Keep the runtime folder beside the launcher. Requires Windows 10 or 11 x64 and Chrome or Edge.

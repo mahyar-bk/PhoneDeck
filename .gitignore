@@ -9,3 +9,9 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+android/build/
+*.jks
+*.keystore
+*.p12
+*.apk
+*.idsig

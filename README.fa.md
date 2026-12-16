@@ -4,6 +4,7 @@
 <p dir="rtl"><strong>گوشی‌تان را به کنترلر ویندوز تبدیل کنید.</strong><br>
 از مرورگر گوشی اسلاید عوض کنید، صحنه‌های OBS را مدیریت کنید یا ماوس کامپیوتر را حرکت بدهید.</p>
 
+[![Android](https://img.shields.io/badge/Android-APK%20%C2%B7%2016.5%20KiB-95efbf?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk)
 [![Windows x64](https://img.shields.io/badge/Windows_x64-Download-c9fa56?style=for-the-badge&labelColor=1b2029)](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Windows-x64.zip)
 
 [English](README.md) · **فارسی** · [نسخه‌ها](https://github.com/mahyar-bk/PhoneDeck/releases) · [گزارش مشکل](https://github.com/mahyar-bk/PhoneDeck/issues/new)
@@ -27,6 +28,12 @@
 
 > **نکتهٔ امنیتی**
 > گوشی متصل می‌تواند روی کامپیوتر تایپ کند و ماوس را کنترل کند. فرمان‌ها رمزگذاری می‌شوند، اما صفحهٔ اولیهٔ گوشی با HTTP بارگذاری می‌شود و در شبکهٔ ناامن امکان دستکاری آن وجود دارد. فقط از شبکهٔ مورد اعتماد استفاده کنید و پورت برنامه را روی اینترنت باز نکنید.
+
+## برنامهٔ اندروید
+
+[دانلود APK امضاشده](https://github.com/mahyar-bk/PhoneDeck/releases/latest/download/PhoneDeck-Android.apk) برای اندروید ۷ به بالا با WebView به‌روز. حجم فایل حدود ۱۶٫۵ کیبی‌بایت است. برنامهٔ ویندوز را اجرا کنید. در اپ گوشی آدرس زیر QR را وارد کنید و اتصال را بزنید. اگر اسکنر گوشی امکان اشتراک‌گذاری متن دارد، می‌توانید لینک QR را با PhoneDeck به اشتراک بگذارید. پیش از تأیید، کد شش‌رقمی دو صفحه را مقایسه کنید.
+
+صفحهٔ اتصال فارسی و انگلیسی است. صفحهٔ کنترل به زبان انگلیسی و از طریق شبکهٔ محلی از کامپیوتر بارگذاری می‌شود. کلید بازگشت یا رفتن به پس‌زمینه اتصال را قطع می‌کند. فقط آدرس و پورت آخرین کامپیوتر ذخیره می‌شوند. [راهنمای ساخت و بررسی امضا](android/README.md)
 
 ## کنترل‌ها روی گوشی
 
