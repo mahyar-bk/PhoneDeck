@@ -1,4 +1,11 @@
 import {
+  player,
+  mountPlayer,
+  resetPlayer,
+  update as updatePlayer,
+  jump,
+} from "./player";
+import {
   $,
   esc,
   i,
@@ -94,6 +101,7 @@ function connect() {
         latency = Date.now() - data.pong;
         if ($("#ping")) $("#ping").textContent = Math.max(1, latency) + " ms";
       }
+      if (data.media || "preview" in data) updatePlayer(data);
       if (data.error) toast(data.error);
       if (data.metrics) {
         history.push(data.metrics);
@@ -117,6 +125,7 @@ function connect() {
     if (ws !== socket) return;
     clearInterval(beat);
     approved = false;
+    resetPlayer();
     close();
     status(
       linked ? "Disconnected" : "Could not pair",
@@ -182,20 +191,7 @@ function pad() {
   );
 }
 function media() {
-  return (
-    head("Media") +
-    '<div class="player"><div class="vinyl"><div>' +
-    i("music-2", 40) +
-    '</div></div><h2>Windows audio</h2><p>Controls your active media session</p><div class="row playback">' +
-    btn("tap:Previous", "skip-back", "", "ghost", "Previous") +
-    btn("tap:PlayPause", "play", "", "primary", "Play or pause") +
-    btn("tap:Next", "skip-forward", "", "ghost", "Next") +
-    '</div><div class="row">' +
-    btn("tap:VolumeDown", "volume-1", "", "grow", "Volume down") +
-    btn("tap:Mute", "volume-x", "", "grow", "Mute") +
-    btn("tap:VolumeUp", "volume-2", "", "grow", "Volume up") +
-    "</div></div>"
-  );
+  return head("Media") + player();
 }
 function gamepad() {
   const hold = (key, label = key, cls = "") =>
@@ -352,6 +348,7 @@ function render() {
       )
       .join("") +
     "</nav>";
+  if (mode === "media") mountPlayer(send);
   if (mode === "pad") touchpad();
   if (mode === "gamepad") game();
 }
@@ -485,6 +482,11 @@ function game() {
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) release();
+  if (approved && mode === "media") {
+    resetPlayer();
+    send({ kind: "media", key: !document.hidden });
+    render();
+  }
 });
 window.onpagehide = () => {
   release();
@@ -531,7 +533,14 @@ document.onclick = (e) => {
     case "tile":
       send({ kind: "tile", deck: idx, index: +b });
       break;
+    case "jump":
+      jump(Number(b));
+      break;
     case "mode":
+      if (mode !== b && (mode === "media" || b === "media")) {
+        resetPlayer();
+        send({ kind: "media", key: b === "media" });
+      }
       mode = b;
       render();
       break;

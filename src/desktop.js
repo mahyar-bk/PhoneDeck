@@ -1,5 +1,11 @@
 import "./bridge";
 import {
+  previewPanel,
+  startPreview,
+  stopPreview,
+  syncPreview,
+} from "./preview";
+import {
   $,
   esc,
   i,
@@ -138,6 +144,7 @@ function page() {
       (s.online ? btn("stop", "power", "Stop server", "wide") : "") +
       "<p>Alternatively, open the displayed address on your phone using HTTP. Confirm the matching code on this PC. The web page loads over HTTP, so avoid shared or public Wi-Fi.</p></section></div>"
     );
+  if (tab === "media") return previewPanel(s.mediaId);
   if (tab === "obs")
     return (
       '<section class="card narrow">' +
@@ -198,6 +205,7 @@ function render() {
     ["devices", "smartphone", "Devices"],
     ["stats", "activity", "Performance"],
     ["obs", "radio", "OBS Studio"],
+    ["media", "video", "Media"],
     ["settings", "settings-2", "Settings"],
   ];
   $("#root").innerHTML =
@@ -205,7 +213,7 @@ function render() {
     brand +
     '<span class="slash"></span><span>Windows</span></div><div class="shell"><aside><div class="sectionname">Workspace</div>' +
     pages
-      .slice(0, 4)
+      .slice(0, 5)
       .map(([v, ic, t]) => nav(v, ic, t, tab === v))
       .join("") +
     '<hr><div class="row sectionname">Profiles<div class="grow"></div>' +
@@ -235,8 +243,10 @@ function render() {
     "</main></div>";
 }
 function receive(data) {
+  syncPreview(data.mediaId);
   s = data;
   const sig = JSON.stringify([
+    tab === "media" ? s.mediaId : null,
     s.device,
     s.online,
     s.failure,
@@ -346,10 +356,18 @@ async function act(a, b, el) {
   switch (a) {
     case "close":
       return close();
+    case "startPreview":
+      startPreview(s.mediaId, render);
+      break;
+    case "stopPreview":
+      stopPreview();
+      render();
+      break;
     case "editor":
     case "devices":
     case "settings":
     case "stats":
+    case "media":
     case "obs":
       tab = a;
       render();

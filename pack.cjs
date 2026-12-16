@@ -26,7 +26,13 @@ for (const [dir, meta] of Object.entries(
     continue;
   copy(dir);
 }
-for (const file of ["README.md", "README.fa.md", "CHANGELOG.md", "docs", "web/icon.png"]) {
+for (const file of [
+  "README.md",
+  "README.fa.md",
+  "CHANGELOG.md",
+  "docs",
+  "web/icon.png",
+]) {
   fs.cpSync(file, path.join(out, file), { recursive: true });
 }
 fs.copyFileSync("راهنما.txt", path.join(out, "راهنما.txt"));
@@ -49,4 +55,7 @@ cp.execFileSync(
   ],
   { stdio: "inherit" },
 );
+cp.execFileSync(process.execPath, ["build-media.cjs", runtime], {
+  stdio: "inherit",
+});
 console.log(out);

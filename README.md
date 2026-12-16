@@ -52,6 +52,21 @@ The APK loads controls directly from your PC on the local network. Back or switc
 
 ![Landscape game controls](docs/images/game.png)
 
+### Now playing and live video
+
+Update the **Windows host to 1.1.0** and reconnect. The Android 1.0.2 app and browser load the new control surface directly from your PC.
+
+- Open **Media** on your phone. On Windows 10 version 1809 or newer, compatible players expose the title, artist, album, artwork, duration and playback position through Windows media sessions. Drag the slider or tap **−10 / +10** to seek. Unavailable controls are disabled.
+- To preview a video, keep Media open on the phone and select **Media → Choose a window or tab** on Windows. Share only the player window or tab. All visible content in that selection can appear on the phone. Audio stays on the PC. The preview is a low-frame-rate stream (up to 640 × 400 pixels), and protected video may appear black.
+- Use **Stop sharing** on Windows, leave Media on the phone, or disconnect to end preview. Playback controls follow the current Windows media session, which can differ from the selected window.
+
+<p align="center">
+<img src="docs/images/media.png" width="31%" alt="Sample album cover and timeline">
+<img src="docs/images/video.png" width="31%" alt="Live preview of a sample animation">
+</p>
+
+The screenshots use test content. Browser tests used a simulated player and capture stream. The Windows test environment denied access to live media sessions. Verify your player and device before relying on seeking or capture.
+
 ### Run a presentation
 
 Bring PowerPoint to the foreground on Windows. Use the Presentation deck to start from the current slide, advance, black out the screen or end the show. VS Code and presentation shortcuts follow the focused window.

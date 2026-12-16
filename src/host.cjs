@@ -80,6 +80,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
       interfaces().find((i) => i.ip === config.ip)?.ip || interfaces()[0]?.ip;
   const history = [metrics],
     studio = require("./obs.cjs")(() => publish());
+  const media = require("./media.cjs").mediaSession(update);
   const remote = () => ({
     decks: config.decks,
     game: config.game,
@@ -100,6 +101,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
     port: config.port,
     pc: os.hostname(),
     device: current?.label,
+    mediaId: media.id,
     request: pending && { code: pending.crypto.code, label: pending.label },
   });
   function update() {
@@ -114,6 +116,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
     publish();
   }
   function disconnect() {
+    media.stop();
     if (current) {
       current.ws.terminate();
       current = null;
@@ -142,6 +145,8 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
   async function command(data) {
     const { kind, key, x, y, index, deck } = data;
     const clamp = (v) => Math.max(-1000, Math.min(1000, Math.round(v || 0)));
+    if (kind === "media") return media.select(current, key === true);
+    if (kind === "seek") return media.seek(data.revision, data.seconds);
     if (kind === "tile" && Number.isInteger(deck) && Number.isInteger(index)) {
       const item = config.decks[deck]?.items[index];
       if (item) win.tap(item.chord);
@@ -191,6 +196,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
         update();
       }
       if (current === peer) {
+        media.stop();
         current = null;
         win.release();
         update();
@@ -357,6 +363,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
       if (pending?.crypto.code === v) decide(type === "approve");
       return;
     }
+    if (type === "preview") return media.frame(v?.id, v?.image);
     if (type === "disconnect") return disconnect();
     if (type === "start") return listen(v.ip, v.port);
     if (type === "stop") return stop();

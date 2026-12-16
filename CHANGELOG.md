@@ -1,5 +1,19 @@
 # Release notes
 
+## v1.1.0 · Now playing and video preview
+
+**Update PhoneDeck on Windows and reconnect your phone.** The Android APK remains at 1.0.2.
+
+- View song details, album art and playback time from compatible Windows media sessions. Drag to seek or jump ten seconds backwards or forwards.
+- For a live preview, open Media on the phone and choose a player window or tab in Media on Windows. The phone can see everything in that selection until sharing stops. Sound stays on the PC.
+- Six automated tests passed. Browser checks used simulated playback and video. Live Windows media access was blocked in the test environment. Player support varies. Protected video may be blank.
+
+### مشخصات آهنگ و تصویر زنده
+
+نسخهٔ ویندوز را به‌روز کنید و گوشی را دوباره وصل کنید. نصب مجدد اپ اندروید لازم نیست. در پخش‌کننده‌های سازگار، نام آهنگ، خواننده، آلبوم، کاور و زمان پخش را ببینید و با نوار زمان یا دکمه‌های ۱۰ ثانیه‌ای جابه‌جا شوید.
+
+برای نمایش فیلم، بخش Media گوشی را باز کنید و در Media ویندوز پنجره یا تب پخش را انتخاب کنید. کل تصویر انتخاب‌شده روی گوشی دیده می‌شود و صدا روی کامپیوتر می‌ماند. پخش واقعی در محیط تست ویندوز در دسترس نبود. تصویر بعضی فیلم‌های محافظت‌شده ممکن است سیاه باشد.
+
 ## v1.0.2 · QR scanner and immersive mode
 
 - Open **Scan QR code** in the Android app and point your camera at PhoneDeck on Windows. Pairing starts automatically. Compare the six digits on both screens and approve on your PC.

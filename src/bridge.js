@@ -21,6 +21,7 @@ socket.onmessage = (e) => {
   }
 };
 socket.onclose = () => {
+  window.dispatchEvent(new Event("studioClosed"));
   document.querySelector("dialog")?.close();
   document.querySelector("#root").innerHTML =
     '<div style="padding:40px"><h1>Session closed</h1><p>Open PhoneDeck.exe again to reconnect.</p></div>';

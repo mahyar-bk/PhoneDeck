@@ -166,3 +166,63 @@ test(
     assert.equal(calls.at(-1), "release");
   },
 );
+test("Media preview is scoped to the current phone and Media tab", () => {
+  const sent = [],
+    stops = [];
+  const peer = { send: (x) => sent.push(x), ws: { bufferedAmount: 0 } };
+  const media = require("./src/media.cjs").mediaSession(
+    () => {},
+    (emit) => ({
+      stop: () => stops.push(1),
+      seek: (revision, seconds) => emit({ revision, seconds }),
+    }),
+  );
+  const frame = "data:image/jpeg;base64,AAAA";
+  media.frame("", frame);
+  assert.throws(() => media.seek(1, 20));
+  media.select(peer, true);
+  const first = media.id;
+  media.select(peer, true);
+  assert.equal(first, media.id);
+  media.frame("wrong", frame);
+  media.frame(first, "file:///private");
+  media.frame(first, frame);
+  media.seek(2, 30);
+  media.select(peer, false);
+  media.select(peer, true);
+  assert.notEqual(media.id, first);
+  media.frame(first, null);
+  media.frame(media.id, null);
+  media.stop();
+  assert.deepEqual(stops, [1, 1]);
+  assert.deepEqual(sent, [
+    { preview: frame },
+    { revision: 2, seconds: 30 },
+    { preview: null },
+  ]);
+});
+test("Media monitor clamps the playback position and rejects stale seeks", async (t) => {
+  const { PassThrough } = require("node:stream");
+  const proc = new (require("node:events").EventEmitter)();
+  proc.stdin = new PassThrough();
+  proc.stdout = new PassThrough();
+  proc.kill = () => {};
+  const media = require("./src/media.cjs").monitor(
+    () => {},
+    () => proc,
+  );
+  t.after(() => media.stop());
+  const reply = () =>
+    proc.stdout.write(
+      JSON.stringify({ revision: 7, duration: 200, seekable: true }) + "\n",
+    );
+  assert.equal(proc.stdin.read().toString(), "poll\n");
+  reply();
+  assert.throws(() => media.seek(1, 20));
+  assert.throws(() => media.seek(7, NaN));
+  media.seek(7, 500);
+  assert.equal(proc.stdin.read().toString(), "seek 7 200\n");
+  media.seek(7, -3);
+  reply();
+  assert.equal(proc.stdin.read().toString(), "seek 7 0\n");
+});
