@@ -101,7 +101,7 @@ function connect() {
         latency = Date.now() - data.pong;
         if ($("#ping")) $("#ping").textContent = Math.max(1, latency) + " ms";
       }
-      if (data.media || "preview" in data) updatePlayer(data);
+      if (data.media || "preview" in data || data.vlc) updatePlayer(data);
       if (data.error) toast(data.error);
       if (data.metrics) {
         history.push(data.metrics);

@@ -81,6 +81,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
   const history = [metrics],
     studio = require("./obs.cjs")(() => publish());
   const media = require("./media.cjs").mediaSession(update);
+  media.setAuto(config.autoVlc === true);
   const remote = () => ({
     decks: config.decks,
     game: config.game,
@@ -102,6 +103,7 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
     pc: os.hostname(),
     device: current?.label,
     mediaId: media.id,
+    vlc: media.status,
     request: pending && { code: pending.crypto.code, label: pending.label },
   });
   function update() {
@@ -361,6 +363,12 @@ function host({ win, configFile, web, notify, request, allowedIcons }) {
   async function action(type, v) {
     if (type === "approve" || type === "decline") {
       if (pending?.crypto.code === v) decide(type === "approve");
+      return;
+    }
+    if (type === "autoVlc" && typeof v === "boolean") {
+      config.autoVlc = v;
+      media.setAuto(v);
+      persist();
       return;
     }
     if (type === "preview") return media.frame(v?.id, v?.image);

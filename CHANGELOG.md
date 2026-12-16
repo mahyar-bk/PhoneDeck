@@ -1,5 +1,19 @@
 # Release notes
 
+## v1.2.0 · VLC auto-preview
+
+Update the Windows app. In **Media**, click **Enable VLC auto-preview** once. Open Media on your paired phone and play a video in VLC. No new APK is needed.
+
+- The setting persists for future approved phones. Video, subtitles, paused frames and overlays within the video area may be visible. Leaving Media on the phone or disconnecting ends capture. Disable the option to stop automatic sharing.
+- Designed for VLC 3 installed under Program Files and Windows 10 version 1903 or newer. Keep one VLC video window visible. For other players, turn off automatic preview and choose a window manually.
+- The test detected a real libVLC video viewport. Windows denied live capture in the test environment. Automatic start, stop and reconnect were tested with synthetic frames.
+
+### پیش‌نمایش خودکار VLC
+
+برنامهٔ ویندوز را به‌روز کنید. در بخش Media یک‌بار **Enable VLC auto-preview** را فعال کنید. فیلم را در VLC باز کنید و در گوشی به Media بروید. این تنظیم برای گوشی‌هایی که بعداً تأیید می‌کنید هم باقی می‌ماند. برای غیرفعال‌کردن، **Turn off auto-preview** را بزنید. اپ اندروید تغییری نکرده است.
+
+تشخیص ویدیو با موتور VLC آزمایش شد. به دلیل محدودیت دسترسی ویندوز، ضبط زنده در محیط تست تأیید نشد.
+
 ## v1.1.0 · Now playing and video preview
 
 **Update PhoneDeck on Windows and reconnect your phone.** The Android APK remains at 1.0.2.

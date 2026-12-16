@@ -1,5 +1,6 @@
 import { $, i, btn } from "./ui";
-let track = {},
+let vlc = "off",
+  track = {},
   art = "",
   frame = "",
   dragging = false,
@@ -33,6 +34,7 @@ export function player() {
   );
 }
 export function resetPlayer() {
+  vlc = "off";
   track = {};
   frame = art = "";
   dragging = false;
@@ -84,6 +86,7 @@ export function update(data) {
       art = next.cover ? "data:image/jpeg;base64," + next.cover : "";
     track = next;
   }
+  if (data.vlc) vlc = data.vlc;
   if ("preview" in data) frame = data.preview || "";
   const image = $("#artwork"),
     url = frame || art;
@@ -94,8 +97,14 @@ export function update(data) {
   $(".art").classList.toggle("movie", !!frame || !!track.video);
   $("#live").hidden = !frame;
   $("#videoHint").textContent = frame
-    ? "Live preview · Audio on PC"
-    : "For live video, open Media on Windows and choose a window or tab.";
+    ? vlc === "live"
+      ? "VLC live · Audio on PC"
+      : "Live preview · Audio on PC"
+    : vlc === "error"
+      ? "VLC preview unavailable. Check PhoneDeck on Windows."
+      : vlc !== "off"
+        ? "Auto-preview on · Open one VLC video and keep its window visible."
+        : "Open Media on Windows to enable VLC auto-preview or share a window.";
   if (!data.media && "preview" in data) return;
   const app = (track.source || "Windows audio")
     .split("!")

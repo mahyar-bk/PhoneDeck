@@ -1117,6 +1117,7 @@ button.chosen:not(.color) {
     flex-direction: column;
   }
 }
+.vlcPanel{margin-bottom:18px!important}
 .liveNote,
 .player #source {
   color: var(--accent);

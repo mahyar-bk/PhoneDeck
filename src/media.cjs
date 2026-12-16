@@ -81,13 +81,43 @@ function monitor(
 
 // The desktop receives the session ID only while this phone is on Media.
 // Reject frames from an old picker, even across a fast disconnect/reconnect.
-function mediaSession(publish, create = monitor) {
+function mediaSession(
+  publish,
+  create = monitor,
+  capture = require("./vlc.cjs").watchVlc,
+) {
+  let auto = false,
+    viewer,
+    generation = 0,
+    status = "off";
+  function stopVideo() {
+    generation++;
+    viewer?.stop();
+    viewer = null;
+    status = auto ? "waiting" : "off";
+  }
+  function startVideo() {
+    if (!auto || !peer || viewer) return;
+    const run = ++generation;
+    viewer = capture((next, image) => {
+      if (run !== generation || !peer) return;
+      const changed = status !== next;
+      status = next;
+      if (changed) {
+        peer.send({ vlc: next, preview: null });
+        publish();
+      }
+      if (image && peer.ws.bufferedAmount < 130000)
+        peer.send({ preview: image });
+    });
+  }
   let watch,
     peer,
     id = "",
     lastFrame = 0;
   function stop() {
     id = "";
+    stopVideo();
     watch?.stop();
     watch = null;
     peer = null;
@@ -103,6 +133,10 @@ function mediaSession(publish, create = monitor) {
     peer = target;
     id = randomUUID();
     const key = id;
+    if (auto) {
+      peer.send({ vlc: status });
+      startVideo();
+    }
     watch = create((data) => {
       if (id === key) target.send(data);
     });
@@ -111,6 +145,16 @@ function mediaSession(publish, create = monitor) {
   return {
     select,
     stop,
+    get status() {
+      return status;
+    },
+    setAuto(value) {
+      if (value === auto) return;
+      auto = value;
+      stopVideo();
+      peer?.send({ vlc: status, preview: null });
+      startVideo();
+    },
     get id() {
       return id;
     },
@@ -119,7 +163,7 @@ function mediaSession(publish, create = monitor) {
       watch.seek(revision, value);
     },
     frame(key, image) {
-      if (!id || key !== id || !peer) return;
+      if (auto || !id || key !== id || !peer) return;
       if (image === null) {
         peer.send({ preview: null });
         return;

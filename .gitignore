@@ -16,3 +16,4 @@ android/build/
 *.apk
 *.idsig
 /Media.exe
+/VlcPreview.exe

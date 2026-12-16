@@ -144,7 +144,7 @@ function page() {
       (s.online ? btn("stop", "power", "Stop server", "wide") : "") +
       "<p>Alternatively, open the displayed address on your phone using HTTP. Confirm the matching code on this PC. The web page loads over HTTP, so avoid shared or public Wi-Fi.</p></section></div>"
     );
-  if (tab === "media") return previewPanel(s.mediaId);
+  if (tab === "media") return previewPanel(s.mediaId, s.vlc);
   if (tab === "obs")
     return (
       '<section class="card narrow">' +
@@ -237,16 +237,20 @@ function render() {
       !!s.device,
       s.device ? "Phone connected" : s.online ? "Waiting for phone" : "Offline",
     ) +
+    (s.vlc === "live"
+      ? btn("disableVlc", "video-off", "VLC live · Stop", "liveNote")
+      : "") +
     btn("help", "circle-help", "", "ghost", "Help") +
     "</header>" +
     page() +
     "</main></div>";
 }
 function receive(data) {
-  syncPreview(data.mediaId);
+  syncPreview(data.vlc === "off" ? data.mediaId : null);
   s = data;
   const sig = JSON.stringify([
     tab === "media" ? s.mediaId : null,
+    s.vlc,
     s.device,
     s.online,
     s.failure,
@@ -266,6 +270,9 @@ function receive(data) {
     modal(
       "Pair this phone?",
       "<p>" +
+        (s.vlc !== "off"
+          ? "VLC auto-preview is enabled for this phone. "
+          : "") +
         esc(s.request.label) +
         ' wants to control this PC, including typing and shortcuts. Only approve if your phone displays the same code.</p><div class="code">' +
         code +
@@ -356,6 +363,13 @@ async function act(a, b, el) {
   switch (a) {
     case "close":
       return close();
+    case "enableVlc":
+      stopPreview();
+      await action("autoVlc", true);
+      break;
+    case "disableVlc":
+      await action("autoVlc", false);
+      break;
     case "startPreview":
       startPreview(s.mediaId, render);
       break;

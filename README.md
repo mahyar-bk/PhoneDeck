@@ -54,10 +54,12 @@ The APK loads controls directly from your PC on the local network. Back or switc
 
 ### Now playing and live video
 
-Update the **Windows host to 1.1.0** and reconnect. The Android 1.0.2 app and browser load the new control surface directly from your PC.
+Update the **Windows host to 1.2.0** and reconnect. The Android 1.0.2 app and browser load the new control surface directly from your PC.
 
 - Open **Media** on your phone. On Windows 10 version 1809 or newer, compatible players expose the title, artist, album, artwork, duration and playback position through Windows media sessions. Drag the slider or tap **−10 / +10** to seek. Unavailable controls are disabled.
-- To preview a video, keep Media open on the phone and select **Media → Choose a window or tab** on Windows. Share only the player window or tab. All visible content in that selection can appear on the phone. Audio stays on the PC. The preview is a low-frame-rate stream (up to 640 × 400 pixels), and protected video may appear black.
+- **Automatic VLC preview** — On Windows, open **Media → Enable VLC auto-preview** once. Play a video in VLC and open Media on the paired phone. PhoneDeck looks for a single visible VLC 3 video output and shares its video area, including subtitles, paused frames and any overlays within it. Keep VLC restored. Multiple video outputs, unsupported renderers or protected content can prevent preview.
+- Requires Windows 10 version 1903 or later and VLC 3 installed under Program Files. The choice is saved on the PC for subsequent approved phones. Leaving Media on the phone or disconnecting ends capture. Click **VLC live · Stop** or **Turn off auto-preview** to disable future automatic sharing. Windows must permit window capture.
+- To preview a video manually with auto-preview off, keep Media open on the phone and select **Media → Choose a window or tab** on Windows. Share only the player window or tab. All visible content in that selection can appear on the phone. Audio stays on the PC. The preview is a low-frame-rate stream (up to 640 × 400 pixels), and protected video may appear black.
 - Use **Stop sharing** on Windows, leave Media on the phone, or disconnect to end preview. Playback controls follow the current Windows media session, which can differ from the selected window.
 
 <p align="center">
@@ -65,7 +67,7 @@ Update the **Windows host to 1.1.0** and reconnect. The Android 1.0.2 app and br
 <img src="docs/images/video.png" width="31%" alt="Live preview of a sample animation">
 </p>
 
-The screenshots use test content. Browser tests used a simulated player and capture stream. The Windows test environment denied access to live media sessions. Verify your player and device before relying on seeking or capture.
+VLC detection was checked with a test video in libVLC 3.0.24. Windows denied frame capture in the test environment, so live VLC capture remains unverified. The screenshots use test content. Browser tests used a simulated player and capture stream. The Windows test environment denied access to live media sessions. Verify your player and device before relying on seeking or capture.
 
 ### Run a presentation
 

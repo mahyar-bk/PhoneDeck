@@ -1,6 +1,29 @@
 import { btn, toast, i } from "./ui";
 let active, requested;
-export function previewPanel(id) {
+export function previewPanel(id, vlc = "off") {
+  const enabled = vlc !== "off";
+  const message = !id
+    ? "Open Media on the paired phone to start."
+    : vlc === "error"
+      ? "Capture unavailable. Try restoring the window, or turn off auto-preview and use manual sharing."
+      : vlc === "live"
+        ? "● Live on your phone"
+        : "Waiting for one visible VLC video window…";
+  const panel =
+    '<section class="card narrow vlcPanel"><div class="row">' +
+    i("film", 26) +
+    "<h2>VLC auto-preview</h2></div><p>Automatically show the VLC video area on the approved phone when Media is open. Paused frames, subtitles and overlays in that area may be visible.</p>" +
+    (enabled
+      ? '<p class="liveNote">' +
+        message +
+        "</p>" +
+        btn("disableVlc", "video-off", "Turn off auto-preview", "wide")
+      : btn("enableVlc", "video", "Enable VLC auto-preview", "wide primary")) +
+    "<p>Saved on this PC for future pairings. Supports VLC 3 installed in Program Files on Windows 10 (1903+) or 11. Minimized windows and multiple video outputs are skipped.</p></section>";
+  if (enabled) return panel;
+  return panel + manualPanel(id);
+}
+function manualPanel(id) {
   return (
     '<section class="card narrow"><div class="row">' +
     i("video", 26) +
@@ -11,7 +34,7 @@ export function previewPanel(id) {
       : id
         ? btn("startPreview", "video", "Choose a window or tab", "wide primary")
         : "<p>Open Media on the paired phone to enable preview.</p>") +
-    "<p>Leaving Media or disconnecting stops sharing. Protected videos may appear black. Some players only provide artwork or basic playback controls.</p></section>"
+    "<p>Leaving Media on your phone or disconnecting stops sharing. Protected videos may appear black. Some players only provide artwork or basic playback controls.</p></section>"
   );
 }
 export function stopPreview() {

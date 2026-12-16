@@ -226,3 +226,66 @@ test("Media monitor clamps the playback position and rejects stale seeks", async
   reply();
   assert.equal(proc.stdin.read().toString(), "seek 7 0\n");
 });
+test("VLC preview requires desktop opt-in and stops between phones", () => {
+  const sent = [],
+    sessions = [];
+  const fake = (emit) => {
+    const job = {
+      emit,
+      stopped: false,
+      stop() {
+        this.stopped = true;
+      },
+    };
+    sessions.push(job);
+    return job;
+  };
+  const peer = { send: (x) => sent.push(x), ws: { bufferedAmount: 0 } };
+  const media = require("./src/media.cjs").mediaSession(
+    () => {},
+    () => ({ stop() {} }),
+    fake,
+  );
+  media.select(peer, true);
+  assert.equal(sessions.length, 0);
+  media.setAuto(true);
+  assert.equal(sessions.length, 1);
+  const first = sessions[0];
+  first.emit("live", "video-a");
+  assert.equal(sent.at(-1).preview, "video-a");
+  media.frame(media.id, "data:image/jpeg;base64,AAAA");
+  assert.equal(sent.at(-1).preview, "video-a");
+  first.emit("waiting", null);
+  assert.equal(sent.at(-1).preview, null);
+  media.select(peer, false);
+  assert.equal(first.stopped, true);
+  media.select(peer, true);
+  assert.equal(sessions.length, 2);
+  const previous = sent.length;
+  first.emit("live", "stale-image");
+  assert.equal(sent.length, previous);
+  sessions[1].emit("live", "video-b");
+  media.setAuto(false);
+  assert.equal(sessions[1].stopped, true);
+  assert.equal(sent.at(-1).preview, null);
+  assert.equal(media.status, "off");
+  media.stop();
+});
+test("VLC helper clears frames on capture failure", () => {
+  const { PassThrough } = require("node:stream");
+  const proc = new (require("node:events").EventEmitter)();
+  proc.stdin = new PassThrough();
+  proc.stdout = new PassThrough();
+  proc.kill = () => {};
+  const events = [];
+  const watcher = require("./src/vlc.cjs").watchVlc(
+    (...e) => events.push(e),
+    () => proc,
+  );
+  assert.equal(proc.stdin.read().toString(), "frame\n");
+  proc.stdout.write("/9j/AAAA\n");
+  assert.equal(events.at(-1)[0], "live");
+  proc.emit("exit", 1);
+  assert.deepEqual(events.at(-1), ["error", null]);
+  watcher.stop();
+});
